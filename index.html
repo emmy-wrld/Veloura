@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloura | Wear Your Vibe</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg: #000000;
+            --text: #FFFFFF;
+            --accent-blue: #00FFFF;
+            --accent-purple: #9B59B6;
+            --card-bg: #111111;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+            box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&q=80&w=2070') center/cover;
+            padding: 0 5%;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 30px;
+            opacity: 0;
+        }
+
+        .btn-glow {
+            padding: 15px 40px;
+            background: transparent;
+            color: white;
+            border: 2px solid var(--accent-blue);
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .btn-glow:hover {
+            background: var(--accent-blue);
+            color: black;
+            box-shadow: 0 0 30px var(--accent-blue);
+        }
+
+        /* --- Categories --- */
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            height: 400px;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- Trending Products --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,255,255,0.1);
+        }
+
+        .product-img-container {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .add-cart-overlay {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-purple);
+            text-align: center;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .add-cart-overlay {
+            bottom: 0;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-price {
+            color: var(--accent-blue);
+            font-weight: 700;
+        }
+
+        /* --- Banner --- */
+        .drop-banner {
+            background: linear-gradient(45deg, #6200ea, #00b8d4);
+            padding: 80px 5%;
+            text-align: center;
+            margin: 100px 0;
+        }
+
+        .drop-banner h2 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #080808;
+            padding: 80px 5%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 25px;
+            color: var(--accent-blue);
+        }
+
+        .footer-col p, .footer-col li {
+            list-style: none;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .newsletter input {
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Product Details View (Overlay) --- */
+        #product-view {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 2000;
+            display: none;
+            overflow-y: auto;
+            padding: 100px 5% 50px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 30px;
+            left: 5%;
+            cursor: pointer;
+            z-index: 2100;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .detail-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-img {
+            width: 100%;
+            height: 600px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .thumb-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .thumb-grid img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .thumb-grid img.active {
+            border-color: var(--accent-blue);
+        }
+
+        .detail-content h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .size-selector {
+            margin-bottom: 30px;
+        }
+
+        .size-chips {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .size-chip {
+            padding: 10px 20px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .size-chip.active {
+            background: var(--accent-blue);
+            color: black;
+            border-color: var(--accent-blue);
+        }
+
+        #loading-trigger {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .detail-container { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo" onclick="closeProductView()">VELOURA</div>
+        <div class="nav-links">
+            <a href="#">SHOP</a>
+            <a href="#">NEW DROPS</a>
+            <a href="#">STREETWEAR</a>
+            <a href="#">SNEAKERS</a>
+        </div>
+        <div class="nav-icons">
+            <i data-lucide="search"></i>
+            <i data-lucide="shopping-cart"></i>
+            <i data-lucide="user"></i>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <div id="home-view">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>WEAR YOUR VIBE</h1>
+                <p>NEXT-GEN STREETWEAR FOR THE BOLD</p>
+                <button class="btn-glow">SHOP COLLECTION</button>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section-padding">
+            <div class="grid-4">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=687" alt="Streetwear">
+                    <div class="category-overlay">
+                        <h3>STREETWEAR</h3>
+                        <p>EXPLORE NOW</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=687" alt="Hoodies">
+                    <div class="category-overlay">
+                        <h3>HOODIES</h3>
+                        <p>EXPLORE NOW</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=687" alt="Sneakers">
+                    <div class="category-overlay">
+                        <h3>SNEAKERS</h3>
+                        <p>EXPLORE NOW</p>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1512163143273-bde0e3cc7407?auto=format&fit=crop&q=80&w=687" alt="Accessories">
+                    <div class="category-overlay">
+                        <h3>ACCESSORIES</h3>
+                        <p>EXPLORE NOW</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trending Section -->
+        <section class="section-padding">
+            <h2 style="margin-bottom: 40px; font-size: 2.5rem;">TRENDING NOW</h2>
+            <div id="product-list" class="product-grid">
+                <!-- Products will be injected here -->
+            </div>
+            <div id="loading-trigger">
+                <p>LOADING MORE DRIPS...</p>
+            </div>
+        </section>
+
+        <!-- Limited Drop Banner -->
+        <section class="drop-banner">
+            <h2>LIMITED DROP: NEON SUMMER</h2>
+            <p style="margin-bottom: 30px;">High-vis techwear for the summer nights.</p>
+            <button class="btn-glow" style="border-color: #fff; background: rgba(255,255,255,0.1); opacity: 1;">GRAB THE LOOK</button>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 20px;">VELOURA</div>
+                    <p>Redefining style for the digital generation.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>SHOP</h4>
+                    <li>New Arrivals</li>
+                    <li>Best Sellers</li>
+                    <li>Outlet</li>
+                </div>
+                <div class="footer-col">
+                    <h4>HELP</h4>
+                    <li>Shipping Info</li>
+                    <li>Returns</li>
+                    <li>Track Order</li>
+                </div>
+                <div class="footer-col newsletter">
+                    <h4>STAY IN THE LOOP</h4>
+                    <input type="email" placeholder="Email Address">
+                    <button class="btn-glow" style="width: 100%; opacity: 1; font-size: 0.8rem; padding: 10px;">SUBSCRIBE</button>
+                </div>
+            </div>
+            <p style="text-align: center; color: #444; font-size: 0.8rem;">&copy; 2024 VELOURA STUDIOS. ALL RIGHTS RESERVED.</p>
+        </footer>
+    </div>
+
+    <!-- Product Detail Overlay -->
+    <div id="product-view">
+        <div class="back-btn" onclick="closeProductView()">
+            <i data-lucide="arrow-left"></i>
+        </div>
+        <div id="product-detail-body">
+            <!-- Details injected here -->
+        </div>
+    </div>
+
+    <script>
+        // --- Product Data ---
+        const products = [
+            { id: 1, name: "Cyberpunk Oversized Tee", price: 45.00, category: "Streetwear", img: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&q=80&w=687", desc: "A heavy-weight cotton tee featuring reflective neon printing and a boxy fit designed for the ultimate urban aesthetic." },
+            { id: 2, name: "Veloura High-Tops", price: 120.00, category: "Sneakers", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=80&w=2012", desc: "Limited edition sneakers with reactive sole technology and premium leather overlays." },
+            { id: 3, name: "Neon Matrix Hoodie", price: 85.00, category: "Hoodies", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=687", desc: "Digital pattern jacquard knit hoodie. Warm, stylish, and unmistakably Veloura." },
+            { id: 4, name: "Tech Cargo Joggers", price: 75.00, category: "Streetwear", img: "https://images.unsplash.com/photo-1517438476312-10d79c67750d?auto=format&fit=crop&q=80&w=687", desc: "Water-resistant techwear cargos with 8 functional pockets and adjustable ankle straps." },
+            { id: 5, name: "Prism Bucket Hat", price: 30.00, category: "Accessories", img: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&q=80&w=687", desc: "Holographic fabric that changes color in sunlight. A festival essential." },
+            { id: 6, name: "Electric Windbreaker", price: 110.00, category: "Streetwear", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=736", desc: "Lightweight, neon-lined shell jacket. Wind-proof and style-proof." },
+            { id: 7, name: "Graphite Beanie", price: 25.00, category: "Accessories", img: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?auto=format&fit=crop&q=80&w=687", desc: "Soft-touch rib knit beanie with a subtle embroidered logo." },
+            { id: 8, name: "Stealth Tech Vest", price: 95.00, category: "Streetwear", img: "https://images.unsplash.com/photo-1614676471928-2ed0ad1061a4?auto=format&fit=crop&q=80&w=735", desc: "Layering piece for the tactical look. Features modular attachment points." },
+            { id: 9, name: "Vaporwave Shades", price: 40.00, category: "Accessories", img: "https://images.unsplash.com/photo-1511499767390-a7391e587337?auto=format&fit=crop&q=80&w=880", desc: "Translucent frames with UV400 protection. See the world in purple." },
+            { id: 10, name: "Aero-Mesh Trainers", price: 135.00, category: "Sneakers", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=764", desc: "Maximum breathability paired with futuristic silhuette." },
+            { id: 11, name: "Acid Wash Crewneck", price: 65.00, category: "Hoodies", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=687", desc: "Unique acid wash pattern on every piece. Vintage look, modern fit." },
+            { id: 12, name: "Lanyard Keychain", price: 15.00, category: "Accessories", img: "https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&q=80&w=687", desc: "Heavy-duty nylon lanyard with matte black hardware." },
+        ];
+
+        // --- App Logic ---
+        let itemsLoaded = 0;
+        const itemsPerBatch = 6;
+        const productList = document.getElementById('product-list');
+
+        function initApp() {
+            lucide.createIcons();
+            loadBatch();
+            setupHeroAnimations();
+            setupInfiniteScroll();
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-img-container" onclick="openProduct(${product.id})">
+                    <img src="${product.img}" alt="${product.name}">
+                    <div class="add-cart-overlay">QUICK VIEW</div>
+                </div>
+                <div class="product-info" onclick="openProduct(${product.id})">
+                    <p style="font-size: 0.8rem; color: #666; margin-bottom: 5px;">${product.category}</p>
+                    <h3 style="font-size: 1rem; margin-bottom: 10px;">${product.name}</h3>
+                    <p class="product-price">$${product.price.toFixed(2)}</p>
+                </div>
+            `;
+            return card;
+        }
+
+        function loadBatch() {
+            const batch = products.slice(itemsLoaded, itemsLoaded + itemsPerBatch);
+            batch.forEach((product, index) => {
+                const card = createProductCard(product);
+                productList.appendChild(card);
+                
+                // Animate entry
+                gsap.to(card, {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.6,
+                    delay: index * 0.1,
+                    ease: "power2.out"
+                });
+            });
+            itemsLoaded += itemsPerBatch;
+
+            // Hide loader if no more items
+            if (itemsLoaded >= products.length) {
+                document.getElementById('loading-trigger').style.display = 'none';
+            }
+        }
+
+        function setupInfiniteScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && itemsLoaded < products.length) {
+                    loadBatch();
+                }
+            }, { threshold: 0.1 });
+
+            observer.observe(document.getElementById('loading-trigger'));
+        }
+
+        function setupHeroAnimations() {
+            const tl = gsap.timeline();
+            tl.to('.hero-content h1', { opacity: 1, y: 0, duration: 1, ease: "power4.out" })
+              .to('.hero-content p', { opacity: 1, duration: 0.8 }, "-=0.5")
+              .to('.btn-glow', { opacity: 1, duration: 0.5 }, "-=0.3");
+        }
+
+        // --- Product View Handling ---
+        function openProduct(id) {
+            const product = products.find(p => p.id === id);
+            const detailBody = document.getElementById('product-detail-body');
+            
+            detailBody.innerHTML = `
+                <div class="detail-container">
+                    <div class="detail-gallery">
+                        <img src="${product.img}" class="main-img" id="main-view-img">
+                        <div class="thumb-grid">
+                            <img src="${product.img}" class="active" onclick="switchImg(this)">
+                            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&q=80&w=687" onclick="switchImg(this)">
+                            <img src="https://images.unsplash.com/photo-1516478177764-9fe5bd7e9717?auto=format&fit=crop&q=80&w=687" onclick="switchImg(this)">
+                            <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&q=80&w=687" onclick="switchImg(this)">
+                        </div>
+                    </div>
+                    <div class="detail-content">
+                        <p style="color: var(--accent-purple); font-weight: bold; margin-bottom: 10px;">NEW ARRIVAL</p>
+                        <h1>${product.name}</h1>
+                        <p class="detail-price">$${product.price.toFixed(2)}</p>
+                        <p style="color: #aaa; margin-bottom: 30px;">${product.desc}</p>
+                        
+                        <div class="size-selector">
+                            <p style="font-weight: bold;">SELECT SIZE</p>
+                            <div class="size-chips">
+                                <div class="size-chip" onclick="this.classList.toggle('active')">S</div>
+                                <div class="size-chip active" onclick="this.classList.toggle('active')">M</div>
+                                <div class="size-chip" onclick="this.classList.toggle('active')">L</div>
+                                <div class="size-chip" onclick="this.classList.toggle('active')">XL</div>
+                            </div>
+                        </div>
+
+                        <button class="btn-glow" style="width: 100%; opacity: 1; background: var(--accent-blue); color: black;">ADD TO BAG</button>
+                        
+                        <div style="margin-top: 40px; border-top: 1px solid #222; padding-top: 20px;">
+                            <p style="font-size: 0.9rem; color: #888; display: flex; align-items: center; gap: 10px;">
+                                <i data-lucide="truck" size="18"></i> FREE GLOBAL SHIPPING ON ORDERS OVER $150
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            lucide.createIcons();
+            document.getElementById('product-view').style.display = 'block';
+            gsap.from('#product-view', { opacity: 0, y: 50, duration: 0.5 });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductView() {
+            gsap.to('#product-view', { 
+                opacity: 0, 
+                y: 50, 
+                duration: 0.4, 
+                onComplete: () => {
+                    document.getElementById('product-view').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+
+        function switchImg(el) {
+            document.querySelectorAll('.thumb-grid img').forEach(img => img.classList.remove('active'));
+            el.classList.add('active');
+            const mainImg = document.getElementById('main-view-img');
+            gsap.to(mainImg, { opacity: 0, duration: 0.2, onComplete: () => {
+                mainImg.src = el.src;
+                gsap.to(mainImg, { opacity: 1, duration: 0.2 });
+            }});
+        }
+
+        window.addEventListener('load', initApp);
+    </script>
+</body>
+</html>
+
